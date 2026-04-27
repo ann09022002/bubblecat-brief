@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>泡泡貓 社群圖卡設計簡報單</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+  
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  :root {
+    --cat-pink: #F2A7C3;
+    --cat-teal: #4DC6B8;
+    --cat-navy: #1A2340;
+    --cat-gold: #D4956A;
+    --cat-light: #FDF8F5;
+    --cat-gray: #6B7280;
+    --cat-border: #E8DDD6;
+  }
+
+  body {
+    font-family: 'Noto Sans TC', sans-serif;
+    background: #FAF6F2;
+    color: var(--cat-navy);
+    padding: 40px 20px;
+  }
+
+  .page {
+    max-width: 860px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .header {
+    background: var(--cat-navy);
+    border-radius: 16px;
+    padding: 32px 40px;
+    margin-bottom: 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .header h1 {
+    color: #fff;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+  }
+  .header .meta {
+    color: var(--cat-pink);
+    font-size: 13px;
+    text-align: right;
+    line-height: 1.8;
+  }
+  .badge {
+    display: inline-block;
+    background: var(--cat-teal);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-top: 6px;
+  }
+
+  /* Section title */
+  .section-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cat-teal);
+    margin: 36px 0 14px;
+    padding-left: 14px;
+    border-left: 3px solid var(--cat-teal);
+  }
+
+  /* Card */
+  .card {
+    background: #fff;
+    border: 1px solid var(--cat-border);
+    border-radius: 14px;
+    margin-bottom: 14px;
+    overflow: hidden;
+  }
+
+  .card-head {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .card-no {
+    width: 68px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    padding: 20px 0;
+  }
+  .card-no span {
+    font-size: 11px;
+    font-weight: 500;
+    margin-top: 4px;
+    opacity: 0.7;
+  }
+
+  .card-body {
+    flex: 1;
+    padding: 18px 22px;
+    border-left: 1px solid var(--cat-border);
+  }
+
+  .card-title {
+    font-size: 16px;
+    font-weight: 900;
+    margin-bottom: 4px;
+  }
+  .card-sub {
+    font-size: 13px;
+    color: var(--cat-gray);
+    line-height: 1.6;
+  }
+
+  .card-detail {
+    border-top: 1px solid var(--cat-border);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+  }
+
+  .detail-item {
+    padding: 14px 22px;
+    border-right: 1px solid var(--cat-border);
+  }
+  .detail-item:last-child {
+    border-right: none;
+  }
+  .detail-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: var(--cat-teal);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+  }
+  .detail-value {
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--cat-navy);
+  }
+
+  /* 3-col detail */
+  .card-detail.three-col {
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .card-detail.one-col {
+    grid-template-columns: 1fr;
+  }
+
+  /* Color accents per group */
+  .group-1 .card-no { background: #FFF0F6; color: #D4618A; }
+  .group-2 .card-no { background: #EFF9F8; color: #2B9E92; }
+  .group-3a .card-no { background: #FFF7ED; color: #C2714A; }
+  .group-3b .card-no { background: #EEF2FF; color: #5558A4; }
+
+  /* size pill */
+  .size-pill {
+    display: inline-block;
+    background: var(--cat-navy);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 9px;
+    border-radius: 6px;
+    font-variant-numeric: tabular-nums;
+  }
+  .size-pill.story {
+    background: var(--cat-teal);
+  }
+
+  /* note */
+  .note {
+    font-size: 12px;
+    color: var(--cat-gray);
+    background: #F7F4F1;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-top: 14px;
+    line-height: 1.7;
+  }
+
+  @media print {
+    @page {
+      size: A4 landscape;
+      margin: 10mm;
+    }
+    body {
+      background: #fff;
+      padding: 0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .page {
+      max-width: 100%;
+      padding: 0;
+    }
+    .card {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="header">
+    <div>
+      <h1>泡泡貓肌膚科技美容<br>社群圖卡設計簡報單</h1>
+      <div style="color:#aaa;font-size:12px;margin-top:8px;">共 12 張 ／ LINE 推播活動用</div>
+    </div>
+    <div class="meta">
+      三組主題活動<br>每組三張圖<br>
+      <span class="badge">設計師參考版</span>
+    </div>
+  </div>
+
+  <!-- GROUP 1 -->
+  <div class="section-title">壹 · 保養經驗值分級（1-1 ～ 1-3）</div>
+  <div class="note">主軸：依保養資歷分三種貓型，引導客戶找到對應課程。整組色調可作漸進式演進（粉嫩 → 沉穩 → 奢華）。</div>
+
+  <!-- 1-1 -->
+  <div class="card group-1" style="margin-top:14px;">
+    <div class="card-head">
+      <div class="card-no">1-1<span>新手貓</span></div>
+      <div class="card-body">
+        <div class="card-title">第一次來？新手貓無痛入坑</div>
+        <div class="card-sub">基礎清潔補水，跟粉刺暗沉說掰掰！</div>
+      </div>
+    </div>
+    <div class="card-detail three-col">
+      <div class="detail-item">
+        <div class="detail-label">圖片尺寸</div>
+        <div class="detail-value"><span class="size-pill">1080 × 1080 px</span></div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">主文案</div>
+        <div class="detail-value">第一次來？新手貓無痛入坑<br><small style="color:#888">基礎清潔補水，跟粉刺暗沉說掰掰！</small></div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">設計建議</div>
+        <div class="detail-value">可愛小貓＋粉嫩色調，水滴／泡泡元素，文字明亮大方，降低門檻感</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1-2 -->
+  <div class="card group-1">
+    <div class="card-head">
+      <div class="card-no">1-2<span>老手貓</span></div>
+      <div class="card-body">
+        <div class="card-title">保養卡關？老手貓突破盲腸</div>
+        <div class="card-sub">精準打擊特定痛點，穩定維持高顏值。</div>
+      </div>
+    </div>
+    <div class="card-detail three-col">
+      <div class="detail-item">
+        <div class="detail-label">圖片尺寸</div>
+        <div class="detail-value"><span class="size-pill">1080 × 1080 px</span></div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">主文案</div>
+        <div class="detail-value">保養卡關？老手貓突破盲腸<br><small style="color:#888">精準打擊特定痛點，穩定維持高顏值</small></div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">設計建議</div>
+        <div class="detail-value">自信都會女性風，精華液／光澤肌膚元素，色調沉穩不老氣，展現進階感</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1-3 -->
+  <div class="card group-1">
+    <div class="card-head">
+      <div class="card-no">1-3<span>進階貓</span></div>
+      <div class="card-body">
+        <div class="card-title">懂享受的妳！進階貓尊榮寵愛</div>
+        <div class="card-sub">極致舒壓與緊緻抗老，給自己頂級的 Me Time。</div>
+      </div>
+    </div>
+    <div class="card-detail three-col">
+      <div class="detail-item">
+        <div class="detail-label">圖片尺寸</div>
+        <div class="detail-value"><span class="size-pill">1080 × 1080 px</span></div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">主文案</div>
+        <div class="detail-value">懂享受的妳！進階貓尊榮寵愛<br><small style="color:#888">極致舒壓緊緻抗老，頂級 Me Time</small></div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">設計建議</div>
+        <div class="detail-value">奢華 Spa 氛圍，金色／玫瑰金點綴，皇冠／星星元素，貴氣不俗氣</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GROUP 2 -->
+  <div class="section-title">貳 · 貓咪職業圖鑑（2-1 ～ 2-3）</div>
+  <div class="note">主軸：針對三種職業族群的保養痛點喊話，觸發共鳴後引導預約。整組可用同一版型、僅換色調與圖示。</div>
+
+  <!-- 2-1 -->
+  <div class="card group-2" style="margin-top:14px;">
+    <div class="card-head">
+      <div class="card-no">2-1<span>工程師</span></div>
+      <div class="card-body">
+        <div class="card-title">腦袋當機？工程師專屬舒壓</div>
+        <div class="card-sub">釋放眼壓、肩頸鬆綁，幫緊繃的身體重新開機！</div>
+      </div>
+    </div>
+    <div class="card-detail three-col">
+      <div class="detail-item">
+        <div class="detail-label">圖片尺寸</div>
+        <div class="detail-value"><span class="size-pill">1080 × 1080 px</span></div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">主文案</div>
+        <div class="detail-value">腦袋當機？工程師專屬舒壓<br><small style="color:#888">釋放眼壓肩頸鬆綁，幫身體一鍵重啟！</small></div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">設計建議</div>
+        <div class="detail-value">科技風藍紫色調，電路板紋路／鍵盤／重啟符號，趣味但不幼稚</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2-2 -->
+  <div class="card group-2">
+    <div class="card-head">
+      <div class="card-no">2-2<span>媽媽族群</span></div>
+      <div class="card-body">
+        <div class="card-title">媽咪辛苦了！專屬妳的 Me Time</div>
+        <div class="card-sub">短暫登出家庭群組，找回產前的發光好氣色。</div>
+      </div>
+    </div>
+    <div class="card-detail three-col">
+      <div class="detail-item">
+        <div class="detail-label">圖片尺寸</div>
+        <div class="detail-value"><span class="size-pill">1080 × 1080 px</span></div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">主文案</div>
+        <div class="detail-value">媽咪辛苦了！專屬妳的 Me Time<br><small style="color:#888">短暫登出家庭群組，找回發光好氣色</small></div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">設計建議</div>
+        <div class="detail-value">溫馨柔和粉橘／米白，愛心／家庭剪影／柔光，強調「犒賞自己」氛圍</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2-3 -->
+  <div class="card group-2">
+    <div class="card-head">
+      <div class="card-no">2-3<span>小資上班族</span></div>
+      <div class="card-body">
+        <div class="card-title">拒絕滿身班味！小資女急救發光肌</div>
+        <div class="card-sub">擊退冷氣房乾燥，素顏通勤也能自帶光芒！</div>
+      </div>
+    </div>
+    <div class="card-detail three-col">
+      <div class="detail-item">
+        <div class="detail-label">圖片尺寸</div>
+        <div class="detail-value"><span class="size-pill">1080 × 1080 px</span></div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">主文案</div>
+        <div class="detail-value">拒絕滿身班味！小資女急救發光肌<br><small style="color:#888">擊退冷氣房乾燥，素顏通勤自帶光芒</small></div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">設計建議</div>
+        <div class="detail-value">俐落時尚辦公室風，清爽藍白色調，突出「班味 → 光芒」反差對比</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GROUP 3A -->
+  <div class="section-title">參A · 互動測驗｜都會女子圖鑑（3-A1 ～ 3-A3）</div>
+  <div class="note">主軸：客戶選擇自己的人設類型，跳出對應課程推薦（類母親節推薦圖互動感）。正方形圖＋限動版都需要輸出。</div>
+
+  <!-- 3-A1 -->
+  <div class="card group-3a" style="margin-top:14px;">
+    <div class="card-head">
+      <div class="card-no">3-A1<span>超人型</span></div>
+      <div class="card-body">
+        <div class="card-title">燃燒生命的「超能工作狂」</div>
+        <div class="card-sub">肩頸硬邦邦？妳需要強制斷電！</div>
+      </div>
+    </div>
+    <div class="card-detail three-col">
+      <div class="detail-item">
+        <div class="detail-label">圖片尺寸</div>
+        <div class="detail-value"><span class="size-pill">1080 × 1080 px</span><br><span class="size-pill story" style="margin-top:4px;display:inline-block;">1080 × 1920 px</span></div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">主文案</div>
+        <div class="detail-value">
+          推薦妳的是　<span style="display:inline-block;background:#F2622E;color:#fff;font-size:11px;font-weight:700;padding:2px 10px;border-radius:20px;vertical-align:middle;">活氧泡泡＋超亮眼泡沖</span><br>
+          <strong>燃燒生命的「超能工作狂」</strong><br>
+          <small style="color:#888">肩頸硬邦邦？強制斷電！</small><br>
+          <small style="color:#C2714A;">▸ CTA：拯救緊繃人生</small>
+        </div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">設計建議</div>
+        <div class="detail-value">漫畫超人風，活力橘紅色調，閃電／能量條／超人披風，誇張趣味，引發分享慾。<br><small style="color:#888">課程膠囊標籤用橘紅底色搭配白字</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3-A2 -->
+  <div class="card group-3a">
+    <div class="card-head">
+      <div class="card-no">3-A2<span>貴婦型</span></div>
+      <div class="card-body">
+        <div class="card-title">自帶濾鏡的「精緻生活家」</div>
+        <div class="card-sub">絕不向歲月低頭，追求無死角完美。</div>
+      </div>
+    </div>
+    <div class="card-detail three-col">
+      <div class="detail-item">
+        <div class="detail-label">圖片尺寸</div>
+        <div class="detail-value"><span class="size-pill">1080 × 1080 px</span><br><span class="size-pill story" style="margin-top:4px;display:inline-block;">1080 × 1920 px</span></div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">主文案</div>
+        <div class="detail-value">
+          推薦妳的是　<span style="display:inline-block;background:#C2714A;color:#fff;font-size:11px;font-weight:700;padding:2px 10px;border-radius:20px;vertical-align:middle;">水光肌＋緊緻V泡沖＋逆齡面膜</span><br>
+          <strong>自帶濾鏡的「精緻生活家」</strong><br>
+          <small style="color:#888">絕不向歲月低頭，追求無死角完美</small><br>
+          <small style="color:#C2714A;">▸ CTA：預約無痛小臉</small>
+        </div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">設計建議</div>
+        <div class="detail-value">優雅奢華，玫瑰金／裸粉色調，鏡子／鑽石／絲綢質感，精緻高級不冰冷。<br><small style="color:#888">課程膠囊標籤建議用玫瑰金底色搭配白字，與整體色調一致</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3-A3 -->
+  <div class="card group-3a">
+    <div class="card-head">
+      <div class="card-no">3-A3<span>戶外型</span></div>
+      <div class="card-body">
+        <div class="card-title">靈魂放飛的「陽光凹豆咖」</div>
+        <div class="card-sub">享受陽光不怕黑，深層修護靠這招！</div>
+      </div>
+    </div>
+    <div class="card-detail three-col">
+      <div class="detail-item">
+        <div class="detail-label">圖片尺寸</div>
+        <div class="detail-value"><span class="size-pill">1080 × 1080 px</span><br><span class="size-pill story" style="margin-top:4px;display:inline-block;">1080 × 1920 px</span></div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">主文案</div>
+        <div class="detail-value">
+          推薦妳的是　<span style="display:inline-block;background:#3A9E72;color:#fff;font-size:11px;font-weight:700;padding:2px 10px;border-radius:20px;vertical-align:middle;">晶淨重啟泡沖</span><br>
+          <strong>靈魂放飛的「陽光凹豆咖」</strong><br>
+          <small style="color:#888">享受陽光不怕黑，深層修護靠這招</small><br>
+          <small style="color:#C2714A;">▸ CTA：預約發光發亮</small>
+        </div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">設計建議</div>
+        <div class="detail-value">戶外清新風，陽光綠／天藍色調，太陽／山林／帳篷，充滿活力與自由感。<br><small style="color:#888">課程膠囊標籤建議用深綠底色搭配白字，呼應戶外自然色系</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- GROUP 3B -->
+  <div class="section-title">參B · 互動測驗｜伴侶改造計畫（3-B1 ～ 3-B3）</div>
+  <div class="note">主軸：以幽默口吻吸引女性幫另一半預約，三種男性人設類型各對應不同痛點與課程。版型同3-A，換色調與圖示即可。</div>
+
+  <!-- 3-B1 -->
+  <div class="card group-3b" style="margin-top:14px;">
+    <div class="card-head">
+      <div class="card-no">3-B1<span>工作狂</span></div>
+      <div class="card-body">
+        <div class="card-title">救救他的班味！爆肝工作狂</div>
+        <div class="card-sub">眼袋快掉下來？帶他來深層放鬆、痛快秒睡！</div>
+      </div>
+    </div>
+    <div class="card-detail three-col">
+      <div class="detail-item">
+        <div class="detail-label">圖片尺寸</div>
+        <div class="detail-value"><span class="size-pill">1080 × 1080 px</span><br><span class="size-pill story" style="margin-top:4px;display:inline-block;">1080 × 1920 px</span></div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">主文案</div>
+        <div class="detail-value">
+          推薦他的是　<span style="display:inline-block;background:#2B4A8C;color:#fff;font-size:11px;font-weight:700;padding:2px 10px;border-radius:20px;vertical-align:middle;">光子嫩膚＋超亮眼泡沖</span><br>
+          <strong>救救他的班味！爆肝工作狂</strong><br>
+          <small style="color:#888">眼袋快掉下來？帶他深層放鬆秒睡</small><br>
+          <small style="color:#C2714A;">▸ CTA：幫他預約放鬆</small>
+        </div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">設計建議</div>
+        <div class="detail-value">趣味男性風，深藍／灰色調，咖啡杯／電腦／黑眼圈誇飾，幽默感讓女性會心一笑。<br><small style="color:#888">課程膠囊標籤用深藍底色，與整組深藍色系呼應</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3-B2 -->
+  <div class="card group-3b">
+    <div class="card-head">
+      <div class="card-no">3-B2<span>精緻型男</span></div>
+      <div class="card-body">
+        <div class="card-title">帥出新高度！精緻型男保養</div>
+        <div class="card-sub">緊緻輪廓線，帶他出門約會絕對超有面子。</div>
+      </div>
+    </div>
+    <div class="card-detail three-col">
+      <div class="detail-item">
+        <div class="detail-label">圖片尺寸</div>
+        <div class="detail-value"><span class="size-pill">1080 × 1080 px</span><br><span class="size-pill story" style="margin-top:4px;display:inline-block;">1080 × 1920 px</span></div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">主文案</div>
+        <div class="detail-value">
+          推薦他的是　<span style="display:inline-block;background:#1A1A1A;color:#D4A853;font-size:11px;font-weight:700;padding:2px 10px;border-radius:20px;vertical-align:middle;">水光肌＋緊緻V泡沖</span><br>
+          <strong>帥出新高度！精緻型男保養</strong><br>
+          <small style="color:#888">緊緻輪廓線，出門約會超有面子</small><br>
+          <small style="color:#C2714A;">▸ CTA：幫他預約保養</small>
+        </div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">設計建議</div>
+        <div class="detail-value">型男時尚風，黑金色調，西裝領／V臉線條，俐落有質感的男性保養氛圍。<br><small style="color:#888">課程膠囊標籤用黑底金字，呼應整組黑金色系，凸顯質感</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3-B3 -->
+  <div class="card group-3b">
+    <div class="card-head">
+      <div class="card-no">3-B3<span>戶外男</span></div>
+      <div class="card-body">
+        <div class="card-title">終結粗糙肌！陽光凹豆男</div>
+        <div class="card-sub">上山下海不怕曬，深層清潔補水一次幫他搞定。</div>
+      </div>
+    </div>
+    <div class="card-detail three-col">
+      <div class="detail-item">
+        <div class="detail-label">圖片尺寸</div>
+        <div class="detail-value"><span class="size-pill">1080 × 1080 px</span><br><span class="size-pill story" style="margin-top:4px;display:inline-block;">1080 × 1920 px</span></div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">主文案</div>
+        <div class="detail-value">
+          推薦他的是　<span style="display:inline-block;background:#6B5B3E;color:#fff;font-size:11px;font-weight:700;padding:2px 10px;border-radius:20px;vertical-align:middle;">小氣泡＋光子嫩膚泡沖</span><br>
+          <strong>終結粗糙肌！陽光凹豆男</strong><br>
+          <small style="color:#888">上山下海不怕曬，深層清潔補水一次搞定</small><br>
+          <small style="color:#C2714A;">▸ CTA：幫他預約急救</small>
+        </div>
+      </div>
+      <div class="detail-item">
+        <div class="detail-label">設計建議</div>
+        <div class="detail-value">運動戶外風，土色／橄欖綠，登山鞋／汗水／陽光，粗獷但有保養意識的反差萌。<br><small style="color:#888">課程膠囊標籤用深土棕底色，與戶外大地色系一致</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer note -->
+  <div class="note" style="margin-top:32px;">
+    <strong>⚠️ 備注給設計師</strong><br>
+    • 1-1 ～ 1-3、2-1 ～ 2-3：僅輸出 <strong>1080×1080px</strong>，用於 LINE 推播貼文圖<br>
+    • 3-A 及 3-B 六張：<strong>正方形＋限動版各一</strong>，即每張需輸出兩種尺寸<br>
+
+  </div>
+
+  <div style="text-align:center;color:#bbb;font-size:11px;margin-top:32px;padding-bottom:20px;">
+    泡泡貓肌膚科技美容 · 設計簡報單 · 共 12 張
+  </div>
+
+</div>
+</body>
+</html>
